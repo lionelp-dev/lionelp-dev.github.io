@@ -8,10 +8,14 @@ const beyondStoreImage4 = `${import.meta.env.BASE_URL}beyond-store-desktop-4.png
 const hairelookingImage = `${import.meta.env.BASE_URL}hairelooking-desktop.jpg`;
 const mealoPlannerImage = `${import.meta.env.BASE_URL}mealo-planner.png`;
 const meteoImage = `${import.meta.env.BASE_URL}meteo.png`;
+const dockerDeploymentImage = `${import.meta.env.BASE_URL}docker-deploiement-continu.png`;
+const apiImage = `${import.meta.env.BASE_URL}api.png`;
+const productPreview1Image = `${import.meta.env.BASE_URL}product-preview-1`;
 const aiPreviewImage = `${import.meta.env.BASE_URL}product-preview-2.png`;
 const shoppingListPreviewImage = `${import.meta.env.BASE_URL}product-preview-3.png`;
-const recipeBookAdonisImage = `${import.meta.env.BASE_URL}recipe_book_adonis_js.png`;
-const soneparLibellesImage = `${import.meta.env.BASE_URL}sonepar-libelles.png`;
+const productPreview4Image = `${import.meta.env.BASE_URL}product-preview-4.png`;
+const productPreview5Image = `${import.meta.env.BASE_URL}product-preview-5.png`;
+// const recipeBookAdonisImage = `${import.meta.env.BASE_URL}recipe_book_adonis_js.png`;
 const whiscoImage = `${import.meta.env.BASE_URL}whisco-desktop.jpg`;
 const whiscoImage2 = `${import.meta.env.BASE_URL}whisco-desktop-2.png`;
 
@@ -20,19 +24,47 @@ import type {
   FreelanceProject,
   OverviewItem,
   PersonalProject,
-  TechWatchProject,
+  PrincipalProject,
 } from "../types/projects";
 
-export const personalProject: PersonalProject = {
+export const principalProject: PrincipalProject = {
   name: "Mealo Planner",
   subtitle: "De l’idée du repas à la liste de courses.",
   description:
-    "Une application web qui aide à organiser ses repas au quotidien, à découvrir de nouvelles recettes grâce à l’IA et à simplifier les courses, seul ou à plusieurs.",
+    "Une application web qui facilite le quotidien en permettant de découvrir des recettes grâce à l’IA générative, de planifier ses repas seul ou à plusieurs, de manière manuelle ou automatique, et de générer les listes de courses correspondantes.",
   highlights: [
     "Découverte de recettes assistée par IA (LangChain / LangGraph)",
     "Planification de menus et listes de courses optimisées",
     "Application multi-tenant (espaces partagés, rôles)",
     "Qualité logicielle : tests, CI/CD",
+  ],
+  previews: [
+    {
+      id: "dashboard",
+      image: productPreview1Image,
+      imageAlt: "Tableau de bord de Mealo Planner",
+    },
+    {
+      id: "recipes",
+      image: aiPreviewImage,
+      imageAlt:
+        "Découverte et gestion des recettes avec l’IA dans Mealo Planner",
+    },
+    {
+      id: "shopping-list",
+      image: shoppingListPreviewImage,
+      imageAlt: "Liste de courses dans Mealo Planner",
+    },
+    {
+      id: "meal-planning",
+      image: productPreview4Image,
+      imageAlt: "Planification hebdomadaire dans Mealo Planner",
+    },
+    {
+      id: "recipe-book",
+      image: productPreview5Image,
+      imageAlt: "Carnet de recettes dans Mealo Planner",
+    },
   ],
   features: [
     {
@@ -183,14 +215,12 @@ export const architectureItems: OverviewItem[] = [
   {
     title: "Microservice IA",
     technologies: [
+      "API REST",
       "Node.js",
       "AdonisJS",
-      "API REST",
       "LangGraph",
       "LangChain",
       "OpenRouter",
-      "openai/gpt-4o-mini",
-      "openai/gpt-image-2",
     ],
   },
 ];
@@ -316,30 +346,41 @@ export const complementaryMissions: ComplementaryMission[] = [
   },
 ];
 
-export const techWatchProjects: TechWatchProject[] = [
+export const personalProjects: PersonalProject[] = [
   {
-    name: "Sonepar Libellés",
-    title: "Gestion libellés audit habilitation",
+    name: "API IA de recettes",
+    title: "API de génération de recettes et de visuels",
     description:
-      "Un projet pédagogique pour mieux comprendre le travail d’une équipe de développeurs chez Sonepar chargée de la gestion des habilitations autour de l’ERP Infor M3.",
-    cardImage: soneparLibellesImage,
-    repositoryUrl: "https://github.com/lionelp-dev/sonepar_libelles",
+      "Développement de deux API (Node.js et Python) pour générer en parallèle des recettes et leurs visuels via des workflows IA orchestrés avec LangGraph et LangChain.",
+    cardImage: apiImage,
+    projectUrl:
+      "https://github.com/lionelp-dev#api-rest---ai-recipes-generation",
     technologies: [
-      "Angular",
-      "TypeScript",
+      "API REST",
+      "Node.js",
       "Python",
-      "Django",
-      "Django REST Framework",
-      "SQLite",
+      "LangChain",
+      "LangGraph",
+      "OpenRouter",
     ],
   },
   {
-    name: "AdonisJS",
-    title: "Carnet de recette",
+    name: "Docker et déploiement continu",
+    title: "Docker et déploiement continu",
     description:
-      "Développement d’une même application dans différents environnements techniques afin d’élargir mes compétences en développement full stack.",
+      "Conteneurisation d’applications avec Docker et déploiement continu sur une VM Ubuntu locale créée avec Terraform et configurée avec Ansible.",
+    cardImage: dockerDeploymentImage,
+    containCardImage: true,
+    projectUrl:
+      "https://github.com/lionelp-dev#infrastructure---automatisation-dun-environnement-de-d%C3%A9ploiement",
+    technologies: ["Terraform", "Ansible", "Ubuntu", "Docker", "Coolify"],
+  },
+  /*  {
+    name: "AdonisJS",
+    title: "Applications de découverte de recettes",
+    description:
+      "Une même application déclinée dans plusieurs stacks techniques, s’appuyant sur les API de génération de recettes pour un périmètre fonctionnel commun.",
     cardImage: recipeBookAdonisImage,
-    showLatestCommit: false,
     repositoryUrl: "https://github.com/lionelp-dev/RecipeBookAdonisJs",
     projectUrl: "https://github.com/lionelp-dev#carnet-de-recettes",
     technologies: [
@@ -349,10 +390,10 @@ export const techWatchProjects: TechWatchProject[] = [
       "ASP.NET Core",
       "Spring Boot",
     ],
-  },
+  },*/
 ];
 
-export const weatherProject: TechWatchProject = {
+export const weatherProject: PersonalProject = {
   name: "Météo",
   description:
     "Application météo développée pour pratiquer Django, React et Inertia.",

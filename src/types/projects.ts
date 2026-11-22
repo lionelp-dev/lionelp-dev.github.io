@@ -22,13 +22,14 @@ export type FreelanceProject = {
   links: ProjectLink[];
 };
 
-export type PersonalProject = {
+export type PrincipalProject = {
   name: string;
   subtitle: string;
   description: string;
   highlights: string[];
-  features: PersonalProjectFeature[];
-  closingSections: PersonalProjectClosingSection[];
+  previews: PrincipalProjectPreview[];
+  features: PrincipalProjectFeature[];
+  closingSections: PrincipalProjectClosingSection[];
   demoQrCode?: string;
   period?: string;
   type: string;
@@ -36,21 +37,27 @@ export type PersonalProject = {
   links: ProjectLink[];
 };
 
-export type PersonalProjectFeature = {
+export type PrincipalProjectPreview = {
   id: string;
-  title: string;
-  description?: string;
-  details: PersonalProjectFeatureDetail[];
   image: string;
   imageAlt: string;
 };
 
-export type PersonalProjectFeatureDetail = {
+export type PrincipalProjectFeature = {
+  id: string;
+  title: string;
+  description?: string;
+  details: PrincipalProjectFeatureDetail[];
+  image: string;
+  imageAlt: string;
+};
+
+export type PrincipalProjectFeatureDetail = {
   label: string;
   description: string;
 };
 
-export type PersonalProjectClosingSection = {
+export type PrincipalProjectClosingSection = {
   label: string;
   title: string;
   description: string;
@@ -62,14 +69,14 @@ export type ComplementaryMission = {
   links: ProjectLink[];
 };
 
-export type TechWatchProject = {
+export type PersonalProject = {
   name: string;
   title?: string;
   description: string;
   image?: string;
   cardImage?: string;
-  showLatestCommit?: boolean;
-  repositoryUrl: string;
+  containCardImage?: boolean;
+  repositoryUrl?: string;
   projectUrl?: string;
   technologies: string[];
 };

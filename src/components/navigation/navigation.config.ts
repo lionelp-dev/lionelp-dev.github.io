@@ -8,20 +8,20 @@ export const navigationItems = [
   {
     kind: "anchor",
     label: "Projet principal",
-    sectionId: "projets-personnels",
+    sectionId: "mealo-planner",
     anchorId: "mealo-planner",
   },
   {
     kind: "anchor",
     label: "Projets personnels",
-    sectionId: "explorations-techniques",
-    anchorId: "explorations-techniques",
+    sectionId: "projets-personnels",
+    anchorId: "projets-personnels",
   },
   {
     kind: "anchor",
     label: "Réalisations freelance",
-    sectionId: "realisations-clients",
-    anchorId: "realisations-clients",
+    sectionId: "realisations-freelance",
+    anchorId: "realisations-freelance",
   },
   {
     kind: "anchor",
@@ -35,4 +35,8 @@ export type NavigationItem = (typeof navigationItems)[number];
 
 export function getNavigationKey(item: NavigationItem) {
   return item.sectionId;
+}
+
+export function resolvePortfolioAnchor(id: string) {
+  return id === "explorations-techniques" ? "projets-personnels" : id;
 }

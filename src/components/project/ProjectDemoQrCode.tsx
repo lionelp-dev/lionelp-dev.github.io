@@ -19,7 +19,7 @@ export function ProjectDemoQrCode({
         className,
       )}
     >
-      <div className="flex size-27 flex-none items-center justify-center rounded-md bg-white p-1">
+      <div className="flex size-28 flex-none items-center justify-center rounded-md bg-white p-1">
         <img
           className="size-full"
           src={src}
@@ -28,7 +28,7 @@ export function ProjectDemoQrCode({
       </div>
 
       <div className="min-w-0 max-w-45 pr-2.5">
-        <Typography as="p" variant="p5">
+        <Typography as="p" variant="p4">
           Scannez le QR code pour tester Mealo sur votre téléphone.
         </Typography>
       </div>

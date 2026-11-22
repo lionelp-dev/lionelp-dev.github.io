@@ -1,27 +1,73 @@
-import { Check, ExternalLink } from "lucide-react";
-import { architectureItems, personalProject } from "../data/projects";
+import { ArrowRight, Code2 } from "lucide-react";
+import { usePersonalProjects } from "../hooks/usePersonalProjects";
 import { GitHubIcon } from "./GitHubIcon";
-import { Hover3D } from "./Hover3D";
 import { ContentHeader } from "./layout/ContentHeader";
 import { PageSection } from "./layout/PageSection";
-import { PersonalProjectImageCarousel } from "./project/PersonalProjectImageCarousel";
 import { ProjectBadges } from "./project/ProjectBadges";
-import { ProjectDemoQrCode } from "./project/ProjectDemoQrCode";
+import { SlideUpIn } from "./SlideUpIn";
 import { Typography } from "./Typography";
 
+const projectIconPaths: Record<string, string> = {
+  AdonisJS:
+    "M0 12c0 9.68 2.32 12 12 12s12-2.32 12-12S21.68 0 12 0 0 2.32 0 12Zm4.84 2.492 3.762-8.555C9.238 4.498 10.46 3.716 12 3.716c1.54 0 2.762.781 3.398 2.223l3.762 8.554c.172.418.32.953.32 1.418 0 2.125-1.492 3.617-3.617 3.617-.726 0-1.3-.183-1.883-.37-.597-.192-1.203-.387-1.98-.387-.77 0-1.39.195-1.996.386-.59.188-1.168.371-1.867.371-2.125 0-3.617-1.492-3.617-3.617 0-.465.148-1 .32-1.418ZM12 7.43l-3.715 8.406c1.102-.512 2.371-.758 3.715-.758 1.297 0 2.613.246 3.664.758Z",
+  Django:
+    "M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .79-.025 1.35-.102V9.142zM21.314 6.06v9.098c0 3.134-.229 4.638-.917 5.937-.637 1.249-1.478 2.039-3.211 2.905l-3.644-1.733c1.733-.815 2.574-1.53 3.109-2.625.561-1.121.739-2.421.739-5.835V6.059h3.924zM17.39.021h3.924v4.026H17.39z",
+  "ASP.NET Core":
+    "M24 8.77h-2.468v7.565h-1.425V8.77h-2.462V7.53H24zm-6.852 7.565h-4.821V7.53h4.63v1.24h-3.205v2.494h2.953v1.234h-2.953v2.604h3.396zm-6.708 0H8.882L4.78 9.863a2.896 2.896 0 0 1-.258-.51h-.036c.032.189.048.592.048 1.21v5.772H3.157V7.53h1.659l3.965 6.32c.167.261.275.442.323.54h.024c-.04-.233-.06-.629-.06-1.185V7.529h1.372zm-8.703-.693a.868.829 0 0 1-.869.829.868.829 0 0 1-.868-.83.868.829 0 0 1 .868-.828.868.829 0 0 1 .869.829Z",
+  Symfony:
+    "M24 12c0 6.628-5.372 12-12 12S0 18.628 0 12 5.372 0 12 0s12 5.372 12 12zm-6.753-7.561c-1.22.042-2.283.715-3.075 1.644-.878 1.02-1.461 2.229-1.881 3.461-.753-.614-1.332-1.414-2.539-1.761-.966-.297-2.015-.105-2.813.514-.41.319-.71.757-.861 1.254-.36 1.176.381 2.225.719 2.6l.737.79c.15.154.519.56.339 1.138-.193.631-.951 1.037-1.732.799-.348-.106-.848-.366-.734-.73.045-.15.152-.263.21-.391.052-.11.077-.194.095-.242.141-.465-.053-1.07-.551-1.223-.465-.143-.939-.03-1.125.566-.209.68.117 1.913 1.86 2.449 2.04.628 3.765-.484 4.009-1.932.153-.907-.255-1.582-1.006-2.447l-.612-.677c-.371-.37-.497-1.002-.114-1.485.324-.409.785-.584 1.539-.379 1.103.3 1.594 1.063 2.412 1.68-.338 1.11-.56 2.223-.759 3.222l-.123.746c-.585 3.07-1.033 4.757-2.194 5.726-.234.166-.57.416-1.073.434-.266.005-.352-.176-.355-.257-.006-.184.15-.271.255-.353.154-.083.39-.224.372-.674-.016-.532-.456-.994-1.094-.973-.477.017-1.203.465-1.176 1.286.028.85.819 1.485 2.012 1.444.638-.021 2.062-.281 3.464-1.949 1.633-1.911 2.09-4.101 2.434-5.706l.383-2.116c.213.024.441.042.69.048 2.032.044 3.049-1.01 3.064-1.776.01-.464-.304-.921-.744-.91-.386.009-.718.278-.806.654-.094.428.646.813.068 1.189-.41.266-1.146.452-2.184.3l.188-1.042c.386-1.976.859-4.407 2.661-4.467.132-.007.612.006.623.323.003.105-.022.134-.147.375-.115.155-.174.345-.168.537.017.504.4.836.957.816.743-.023.955-.748.945-1.119-.032-.874-.952-1.424-2.17-1.386z",
+  "Spring Boot":
+    "m23.693 10.7058-4.73-8.1844c-.4094-.7106-1.4166-1.2942-2.2402-1.2942H7.2725c-.819 0-1.8308.5836-2.2402 1.2942L.307 10.7058c-.4095.7106-.4095 1.873 0 2.5837l4.7252 8.189c.4094.7107 1.4166 1.2943 2.2402 1.2943h9.455c.819 0 1.826-.5836 2.2402-1.2942l4.7252-8.189c.4095-.7107.4095-1.8732 0-2.5838zM10.9763 5.7547c0-.5365.4377-.9742.9742-.9742s.9742.4377.9742.9742v5.8217c0 .5366-.4377.9742-.9742.9742s-.9742-.4376-.9742-.9742zm.9742 12.4294c-3.6427 0-6.6077-2.965-6.6077-6.6077.0047-2.0896.993-4.0521 2.6685-5.304a.8657.8657 0 0 1 1.2142.1788.8657.8657 0 0 1-.1788 1.2143c-2.1602 1.6048-2.612 4.6592-1.0072 6.8194 1.6049 2.1603 4.6593 2.612 6.8195 1.0072 1.2378-.9177 1.9673-2.372 1.9673-3.9157a4.8972 4.8972 0 0 0-1.9861-3.925c-.386-.2824-.466-.8284-.1836-1.2143.2824-.386.8283-.466 1.2143-.1835 1.6895 1.2471 2.6826 3.2238 2.6873 5.3228 0 3.6474-2.965 6.6077-6.6077 6.6077z",
+};
+
+function PersonalProjectIcon({
+  projectName,
+  size = "default",
+}: {
+  projectName: string;
+  size?: "default" | "large";
+}) {
+  const path = projectIconPaths[projectName];
+  const iconClassName =
+    size === "large"
+      ? "size-16 shrink-0 text-base-content/70"
+      : "size-7 shrink-0 text-base-content/60";
+
+  if (!path) {
+    return (
+      <Code2 className={iconClassName} strokeWidth={1.5} aria-hidden="true" />
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={`${iconClassName} fill-current`}
+      aria-hidden="true"
+    >
+      <path d={path} />
+    </svg>
+  );
+}
+
 export function PersonalProjectsSection() {
-  const [sourceCodeLink, demoLink] = personalProject.links;
+  const personalProjects = usePersonalProjects();
+
+  if (!(personalProjects.length > 0)) {
+    return null;
+  }
 
   return (
     <PageSection
-      id="mealo-planner"
-      className="scroll-mt-(--section-scroll-offset)  flex flex-col"
+      aria-labelledby="projets-personnels-title"
+      id="projets-personnels"
+      className="section-alternate-bg scroll-mt-(--section-scroll-offset)"
     >
-      <div className="flex flex-col gap-10">
+      <SlideUpIn>
         <ContentHeader.Root>
           <ContentHeader.Title>
             <Typography as="p" variant="eyebrow">
-              Mon projet principal
+              Projets personnels
             </Typography>
             <Typography
               as="h2"
@@ -29,335 +75,100 @@ export function PersonalProjectsSection() {
               variant="h3"
               font="serif"
             >
-              <span className="block">
-                Concevoir et développer
-                <br />
-                une application web
-              </span>
+              Développement full stack
             </Typography>
           </ContentHeader.Title>
           <ContentHeader.Description>
             <Typography as="p" variant="p2" className="max-w-5xl">
-              À travers ce projet, je travaille aussi bien sur la conception des
-              interfaces que sur la logique métier, l'architecture et les tests.
-              Au fil de son évolution, les problématiques que je rencontre
-              m'amènent à réfléchir à mes choix techniques et à faire évoluer
-              les solutions mises en place.
+              Du développement d’applications et d’API à l’orchestration de
+              workflows d’IA générative, ces projets me permettent d’explorer
+              différentes technologies et d’enrichir mes compétences.
             </Typography>
           </ContentHeader.Description>
         </ContentHeader.Root>
-        <article className="flex min-w-0 flex-col text-base-content gap-5">
-          <div className="grid gap-13 gap-y-10 lg:grid-cols-24 lg:items-stretch">
-            <div className="flex min-w-0 flex-col items-start gap-10 lg:order-1 lg:col-span-9 lg:pt-5">
-              <div className="flex w-full flex-col gap-4 md:gap-6.75">
-                <div className="flex w-full flex-col gap-4 md:gap-2.75">
-                  <ContentHeader.Root className="w-full">
-                    <ContentHeader.Title>
-                      <Typography
-                        as="h3"
-                        id="mealo-planner-title"
-                        variant="h2"
-                        font="serif"
-                        className="ml-[-0.0975em] max-w-none whitespace-nowrap"
-                      >
-                        Mealo
-                        <br />
-                        Planner
-                      </Typography>
-                    </ContentHeader.Title>
-                    <ContentHeader.Description>
-                      <div className="flex flex-col gap-7">
-                        <Typography as="p" variant="p2">
-                          {personalProject.description}
-                        </Typography>
-                        <div className="flex flex-col gap-6.75">
-                          <ul className="flex flex-col gap-3.25">
-                            {personalProject.highlights.map((highlight) => (
-                              <li
-                                key={highlight}
-                                className="flex items-start gap-2.5"
-                              >
-                                <span
-                                  className="mt-0.5 grid size-4.5 flex-none place-items-center rounded-full bg-secondary/10 text-secondary ring-1 ring-secondary/15"
-                                  aria-hidden="true"
-                                >
-                                  <Check className="size-3 stroke-[2.5]" />
-                                </span>
-                                <Typography as="span" variant="p3">
-                                  {highlight}
-                                </Typography>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    </ContentHeader.Description>
-                  </ContentHeader.Root>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                {sourceCodeLink ? (
-                  <a
-                    className="btn btn-md btn-soft inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full leading-tight no-underline"
-                    href={sourceCodeLink.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <GitHubIcon className="size-6 flex-none" />
-                    <Typography as="span">{sourceCodeLink.label}</Typography>
-                  </a>
-                ) : null}
-
-                {demoLink ? (
-                  <a
-                    className="btn btn-md btn-secondary inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full leading-tight no-underline"
-                    href={demoLink.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <ExternalLink
-                      className="size-6 flex-none"
-                      aria-hidden="true"
-                    />
-                    <Typography as="span">{demoLink.label}</Typography>
-                  </a>
-                ) : null}
-              </div>
-            </div>
-            <div className="relative min-w-0 lg:order-2 lg:col-span-15 ">
-              <Hover3D className="w-full">
-                <PersonalProjectImageCarousel
-                  features={personalProject.features}
-                  projectName={personalProject.name}
-                  className="aspect-[8/5]"
-                  imageClassName="object-left-top"
-                  indicatorClassName="lg:mt-9 lg:mr-0 lg:self-center"
-                />
-              </Hover3D>
-              {personalProject.demoQrCode ? (
-                <ProjectDemoQrCode
-                  src={personalProject.demoQrCode}
-                  projectName={personalProject.name}
-                  className="absolute -right-6 -bottom-2 z-20 w-[20.625rem] shadow-md"
-                />
-              ) : null}
-            </div>
-          </div>
-
-          <section className="flex flex-col gap-6">
-            <Typography as="h3" variant="h3" font="sans">
-              Architecture de l'application
-            </Typography>
-            <div className="grid gap-x-8 gap-y-10 md:gap-y-12 xl:grid-cols-3 xl:gap-x-10">
-              {architectureItems.map(({ title, description, technologies }) => (
-                <article
-                  key={title}
-                  className="flex min-w-0 flex-col gap-5 md:gap-6.25"
+      </SlideUpIn>
+      <section aria-label="Implémentations techniques">
+        <div className="grid items-stretch gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
+          {personalProjects.map((project, index) => (
+            <SlideUpIn
+              key={project.name}
+              delay={125 + index * 40}
+              duration={250}
+              variant="blur"
+              className="h-full w-full [&>div]:h-full"
+            >
+              <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-base-content/10 bg-base-100 text-base-content shadow-lg transition duration-200 hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-xl">
+                <div
+                  className="relative flex h-44 items-center justify-center overflow-hidden md:h-48"
+                  aria-hidden="true"
                 >
-                  <Typography as="h4" variant="h4">
-                    {title}
-                  </Typography>
-                  {technologies ? (
-                    <ProjectBadges
-                      badges={technologies}
-                      className="badge-sm md:badge-md"
+                  {project.cardImage ? (
+                    <img
+                      src={project.cardImage}
+                      alt=""
+                      className={
+                        project.containCardImage
+                          ? "h-full w-full bg-[#eff3fc] object-contain"
+                          : "h-full w-full object-cover object-top"
+                      }
                     />
                   ) : (
+                    <PersonalProjectIcon
+                      projectName={project.name}
+                      size="large"
+                    />
+                  )}
+                </div>
+
+                <div className="flex flex-1 flex-col gap-3.25 p-5.25 px-6">
+                  <div className="flex flex-col gap-1.25">
+                    <Typography as="h3" variant="h4">
+                      {project.title ?? `RecipeBook ${project.name}`}
+                    </Typography>
                     <Typography
                       as="p"
-                      variant="p6"
-                      className="text-[clamp(1rem,1.1vw,1.2rem)] leading-[1.5]"
+                      variant="p3"
+                      className="flex-1 font-light text-base-content/75"
                     >
-                      {description}
+                      {project.description}
                     </Typography>
-                  )}
-                </article>
-              ))}
-            </div>
-          </section>
+                  </div>
 
-          {/*
-        <section
-          id="mealo-planner-features"
-          aria-label="Quelques fonctionnalités et choix techniques"
-        >
-          <Typography
-            as="h3"
-            id="mealo-planner-features-title-mobile"
-            variant="h2"
-            className="mb-20 flex items-center gap-4 after:h-px after:flex-1 after:bg-base-content/15 lg:hidden"
-          >
-            Quelques fonctionnalités et choix techniques
-          </Typography>
-                <ScrollCarousel.Root
-            className="hidden lg:block"
-            slideCount={personalProject.features.length}
-            scrollDistanceMultiplier={1.25}
-          >
-            <ScrollCarousel.Sticky className="flex flex-col gap-8">
-              <Typography
-                as="h3"
-                id="mealo-planner-features-title"
-                variant="h2"
-                className="flex shrink-0 items-center gap-4 after:h-px after:flex-1 after:bg-base-content/15"
-              >
-                Quelques fonctionnalités et choix techniques
-              </Typography>
+                  {project.technologies.length > 0 ? (
+                    <ProjectBadges
+                      badges={project.technologies.slice(0, 5)}
+                      highlightedBadgeVariant="soft"
+                      className="badge-xs"
+                      showTechnologyIcons
+                    />
+                  ) : null}
 
-              <ScrollCarousel.Active>
-                {(activeIndex) => {
-                  const activeFeature = personalProject.features[activeIndex];
-                  if (!activeFeature) return null;
-                  return (
-                    <article
-                      className="grid  min-w-0 gap-6.75 lg:h-[75%] lg:grid-cols-[minmax(0,0.95fr)_minmax(20rem,1.40fr)] lg:gap-x-12"
-                      aria-labelledby={`mealo-planner-feature-desktop-${activeFeature.id}`}
-                    >
-                      <div className="min-w-0 pt-5">
-                        <div
-                          className={`flex max-w-152 flex-col lg:max-w-none lg:max-w-none h-full`}
-                        >
-                          {activeFeature.details.map((detail) => (
-                            <SlideUpIn
-                              key={`${activeFeature.id}-${detail.label}`}
-                              delay={150}
-                              className="lg:flex-1 flex-start "
-                            >
-                              <div className="flex flex-col justify-center gap-1.75 lg:gap-4.5">
-                                <div>
-                                  <Typography as="p" variant="h3">
-                                    {detail.label}
-                                  </Typography>
-                                </div>
-                                <Typography
-                                  as="p"
-                                  variant="p3"
-                                  className="whitespace-pre-line"
-                                >
-                                  {detail.description}
-                                </Typography>
-                              </div>
-                            </SlideUpIn>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="flex min-w-0 flex-col gap-y-[clamp(2rem,3svh,2.5rem)] lg:h-full">
-                        <ContentHeader.Root className="min-w-0">
-                          <ContentHeader.Title>
-                            <SlideUpIn
-                              key={`${activeFeature.id}-title`}
-                              delay={0}
-                            >
-                              <Typography
-                                as="h3"
-                                id={`mealo-planner-feature-desktop-${activeFeature.id}`}
-                                variant="h3"
-                                font="serif"
-                                className="ml-[-0.0975em]"
-                              >
-                                {activeFeature.title}
-                              </Typography>
-                            </SlideUpIn>
-                          </ContentHeader.Title>
-                        </ContentHeader.Root>
-                        <Hover3D className="w-full lg:h-[clamp(27rem,30.6vw,36rem)]">
-                          <ProjectImage
-                            src={activeFeature.image}
-                            title={activeFeature.title}
-                            alt={activeFeature.imageAlt}
-                            caption={activeFeature.title}
-                            previewAnimation="blur"
-                            className="aspect-video lg:aspect-auto lg:h-full"
-                            imageClassName="object-contain object-center"
-                          />
-                        </Hover3D>
-                      </div>
-                    </article>
-                  );
-                }}
-              </ScrollCarousel.Active>
-              <ScrollCarousel.Indicator />
-            </ScrollCarousel.Sticky>
-            <ScrollCarousel.Spacer />
-          </ScrollCarousel.Root>
-
-
-
- <div className="relative flex w-full flex-col gap-10 lg:hidden">
-            <div className="flex min-h-0 flex-col gap-15">
-              {personalProject.features.map((feature) => (
-                <article
-                  key={feature.id}
-                  className="grid min-w-0 gap-6.75 lg:h-[70%] lg:grid-cols-[minmax(20rem,1.45fr)_minmax(0,0.95fr)] lg:gap-x-10"
-                  aria-labelledby={`mealo-planner-feature-${feature.id}`}
-                >
-                  <div className="flex min-w-0 flex-col gap-y-[clamp(2rem,3svh,2.5rem)] lg:order-1 lg:h-full">
-                    <ContentHeader.Root className="min-w-0">
-                      <ContentHeader.Title>
-                        <SlideUpIn key={`${feature.id}-title`} delay={0}>
-                          <Typography
-                            as="h3"
-                            id={`mealo-planner-feature-${feature.id}`}
-                            variant="h3"
-                            font="serif"
-                            className="ml-[-0.0975em]"
-                          >
-                            {feature.title}
-                          </Typography>
-                        </SlideUpIn>
-                      </ContentHeader.Title>
-                    </ContentHeader.Root>
-                    {
-                      <Hover3D className="w-full lg:h-[clamp(27rem,30.6vw,36rem)]">
-                        <ProjectImage
-                          src={feature.image}
-                          title={feature.title}
-                          alt={feature.imageAlt}
-                          caption={feature.title}
-                          previewAnimation="blur"
-                          className="aspect-video lg:aspect-auto lg:h-full"
-                          imageClassName="object-contain object-center"
+                  {project.projectUrl || project.repositoryUrl ? (
+                    <div className="mt-auto flex items-center justify-end gap-3 border-base-content/10 border-t pt-3">
+                      <a
+                        className="btn btn-soft btn-sm inline-flex shrink-0 items-center gap-2 rounded-full no-underline"
+                        href={project.projectUrl ?? project.repositoryUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Voir le projet ${project.name} sur GitHub`}
+                      >
+                        <GitHubIcon className="size-4" />
+                        <Typography as="span" variant="p4">
+                          Voir sur GitHub
+                        </Typography>
+                        <ArrowRight
+                          className="size-4 stroke-[2]"
+                          aria-hidden="true"
                         />
-                      </Hover3D>
-                    }
-                  </div>
-                  <div className="min-w-0 lg:order-2">
-                    <div
-                      className={`flex max-w-152 flex-col lg:max-w-none lg:max-w-none h-full`}
-                    >
-                      {feature.details.map((detail) => (
-                        <SlideUpIn
-                          key={`${feature.id}-${detail.label}`}
-                          delay={150}
-                          className="lg:flex-1 flex-start "
-                        >
-                          <div className="flex flex-col justify-center gap-1.5 lg:gap-3">
-                            <div>
-                              <Typography as="p" variant="h5">
-                                {detail.label}
-                              </Typography>
-                            </div>
-                            <Typography
-                              as="p"
-                              variant="p3"
-                              className="whitespace-pre-line"
-                            >
-                              {detail.description}
-                            </Typography>
-                          </div>
-                        </SlideUpIn>
-                      ))}
+                      </a>
                     </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-                */}
-        </article>
-      </div>
+                  ) : null}
+                </div>
+              </article>
+            </SlideUpIn>
+          ))}
+        </div>
+      </section>
     </PageSection>
   );
 }

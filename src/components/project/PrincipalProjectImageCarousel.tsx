@@ -1,24 +1,24 @@
 import { useEffect, useState } from "react";
 import { cn } from "../../lib/utils";
-import type { PersonalProjectFeature } from "../../types/projects";
+import type { PrincipalProjectPreview } from "../../types/projects";
 
 const SLIDE_DURATION = 7_000;
 
-type PersonalProjectImageCarouselProps = {
-  features: PersonalProjectFeature[];
+type PrincipalProjectImageCarouselProps = {
+  previews: PrincipalProjectPreview[];
   projectName: string;
   className?: string;
   imageClassName?: string;
   indicatorClassName?: string;
 };
 
-export function PersonalProjectImageCarousel({
-  features,
+export function PrincipalProjectImageCarousel({
+  previews,
   projectName,
   className,
   imageClassName,
   indicatorClassName,
-}: PersonalProjectImageCarouselProps) {
+}: PrincipalProjectImageCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDocumentVisible, setIsDocumentVisible] = useState(
     () => document.visibilityState === "visible",
@@ -54,18 +54,18 @@ export function PersonalProjectImageCarousel({
       return;
     }
 
-    if (!isDocumentVisible || features.length < 2) {
+    if (!isDocumentVisible || previews.length < 2) {
       return;
     }
 
     const timeoutId = window.setTimeout(() => {
-      setActiveIndex((currentIndex) => (currentIndex + 1) % features.length);
+      setActiveIndex((currentIndex) => (currentIndex + 1) % previews.length);
     }, SLIDE_DURATION);
 
     return () => window.clearTimeout(timeoutId);
-  }, [activeIndex, features.length, isDocumentVisible, prefersReducedMotion]);
+  }, [activeIndex, previews.length, isDocumentVisible, prefersReducedMotion]);
 
-  if (features.length === 0) {
+  if (previews.length === 0) {
     return null;
   }
 
@@ -77,9 +77,9 @@ export function PersonalProjectImageCarousel({
           className,
         )}
         role="img"
-        aria-label={`Aperçu de ${projectName} : ${features[activeIndex]?.imageAlt}`}
+        aria-label={`Aperçu de ${projectName} : ${previews[activeIndex]?.imageAlt}`}
       >
-        {features.map((feature, index) => (
+        {previews.map((preview, index) => (
           <img
             aria-hidden="true"
             className={cn(
@@ -87,8 +87,8 @@ export function PersonalProjectImageCarousel({
               index === activeIndex ? "z-10 opacity-100" : "z-0 opacity-0",
               imageClassName,
             )}
-            key={feature.id}
-            src={feature.image}
+            key={preview.id}
+            src={preview.image}
             alt=""
             loading="eager"
           />
@@ -101,9 +101,9 @@ export function PersonalProjectImageCarousel({
         )}
         aria-label={`Progression de l’aperçu ${projectName}`}
       >
-        {features.map((feature, index) => (
+        {previews.map((preview, index) => (
           <li
-            key={feature.id}
+            key={preview.id}
             aria-current={index === activeIndex ? "step" : undefined}
           >
             <span
@@ -113,7 +113,7 @@ export function PersonalProjectImageCarousel({
               )}
               aria-hidden="true"
             />
-            <span className="sr-only">{feature.title}</span>
+            <span className="sr-only">{preview.imageAlt}</span>
           </li>
         ))}
       </ol>
