@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   FileText,
   MapPin,
+  Phone,
 } from "lucide-react";
 import { siteConfig, trainingConfig } from "../config/site";
 import { GitHubIcon } from "./GitHubIcon";
@@ -21,7 +22,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="section-alternate-bg relative isolate scroll-mt-(--section-scroll-offset) overflow-hidden bg-base-100 pt-20 pb-1"
+      className="relative isolate scroll-mt-(--section-scroll-offset) overflow-hidden bg-base-100 pt-20 pb-1"
     >
       <div className="mx-auto grid w-full max-w-[89vw] px-7 sm:px-10 lg:max-w-[78.385vw] lg:grid-cols-[58.5%_41.5%] lg:px-0">
         <section className="min-w-0" aria-labelledby="contact-title">
@@ -158,6 +159,17 @@ export function Footer() {
                   </Typography>
                 </div>
               </SlideUpIn>
+              <SlideUpIn delay={525}>
+                <a
+                  className="inline-flex items-center gap-5"
+                  href={`tel:${siteConfig.contactPhone.replaceAll(" ", "")}`}
+                >
+                  <Phone className="size-5 shrink-0" aria-hidden="true" />
+                  <Typography as="span" variant="p3">
+                    {siteConfig.contactPhone}
+                  </Typography>
+                </a>
+              </SlideUpIn>
             </address>
           </section>
         </div>
@@ -184,7 +196,7 @@ export function Footer() {
                   <a
                     key={item.sectionId}
                     className="transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-base-content"
-                    href={`#/portfolio#${item.anchorId}`}
+                    href={`/#${item.anchorId}`}
                   >
                     {item.label}
                   </a>

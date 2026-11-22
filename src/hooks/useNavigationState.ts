@@ -1,6 +1,6 @@
 import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import type { NavigationItem } from "../components/navigation/navigation.config";
+import { type NavigationItem, resolvePortfolioAnchor } from "../components/navigation/navigation.config";
 
 type NavigationSectionId = Extract<
   NavigationItem,
@@ -14,25 +14,15 @@ type PortfolioSection = {
 
 const portfolioSections: readonly PortfolioSection[] = [
   { elementId: "profil", navigationSectionId: "profil" },
+  { elementId: "mealo-planner", navigationSectionId: "mealo-planner" },
+  { elementId: "projets-personnels", navigationSectionId: "projets-personnels" },
   {
-    elementId: "projets-personnels",
-    navigationSectionId: "projets-personnels",
-  },
-  {
-    elementId: "mealo-planner",
-    navigationSectionId: "projets-personnels",
-  },
-  {
-    elementId: "explorations-techniques",
-    navigationSectionId: "explorations-techniques",
-  },
-  {
-    elementId: "realisations-clients",
-    navigationSectionId: "realisations-clients",
+    elementId: "realisations-freelance",
+    navigationSectionId: "realisations-freelance",
   },
   {
     elementId: "complementary-activities",
-    navigationSectionId: "realisations-clients",
+    navigationSectionId: "realisations-freelance",
   },
   { elementId: "contact", navigationSectionId: "contact" },
 ];
@@ -62,7 +52,7 @@ export function useNavigationState() {
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/portfolio") {
+    if (pathname !== "/") {
       pendingSectionRef.current = null;
       return;
     }
@@ -110,7 +100,7 @@ export function useNavigationState() {
   }, [pathname]);
 
   const isActive = (item: NavigationItem) =>
-    pathname === "/portfolio" && currentSection === item.sectionId;
+    pathname === "/" && currentSection === item.sectionId;
 
   return { pathname, hash, isActive };
 }
@@ -142,7 +132,7 @@ function getCurrentHash() {
 }
 
 function getSectionFromHash(hash: string): NavigationSectionId | null {
-  const section = hash.split("#").at(-1);
+  const section = resolvePortfolioAnchor(hash.slice(1));
   const mappedSection = portfolioSections.find(
     ({ elementId }) => elementId === section,
   );

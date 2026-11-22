@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { complementaryMissions } from "../data/projects";
 import type { ComplementaryMission } from "../types/projects";
+import { ContentHeader } from "./layout/ContentHeader";
 import { PageSection } from "./layout/PageSection";
 import { SlideUpIn } from "./SlideUpIn";
 import { Typography } from "./Typography";
@@ -50,9 +51,32 @@ export function ComplementarySkillsSection() {
   return (
     <PageSection
       id="complementary-activities"
-      className="scroll-mt-(--section-scroll-offset)"
-      contentClassName="pt-0!"
+      aria-labelledby="complementary-activities-title"
+      className="section-alternate-bg"
     >
+      <ContentHeader.Root>
+        <ContentHeader.Title>
+          <Typography as="p" variant="eyebrow">
+            Compétences complémentaires
+          </Typography>
+          <Typography
+            id="complementary-activities-title"
+            as="h2"
+            variant="h3"
+            font="serif"
+          >
+            Au-delà du développement web
+          </Typography>
+        </ContentHeader.Title>
+        <ContentHeader.Description>
+          <Typography as="p" variant="p2" className="max-w-4xl">
+            Mon activité freelance m’a également amené à intervenir dans des
+            domaines complémentaires au développement web, de la maintenance et
+            du webmastering à l’infographie et à la photographie.
+          </Typography>
+        </ContentHeader.Description>
+      </ContentHeader.Root>
+
       <div className="grid gap-x-4 gap-y-6 lg:gap-x-6 lg:gap-y-8 xl:grid-cols-2">
         {complementaryMissions.map((mission, index) => (
           <SlideUpIn

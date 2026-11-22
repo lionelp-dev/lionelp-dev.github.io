@@ -47,6 +47,26 @@ body.is-site-loading {
   .site-loader {
     transition-duration: 1ms;
   }
+
+  .client-project-carousel-image {
+    animation: none;
+  }
+}
+
+@keyframes client-project-image-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.client-project-carousel-image {
+  animation: client-project-image-in 350ms 250ms ease-in-out both;
 }
 
 @keyframes personal-project-position-indicator {
@@ -120,7 +140,7 @@ body.is-site-loading {
   --font-size-xs: calc(0.925em * var(--font-size-multiplier));
   --font-size-sm: calc(1.055em * var(--font-size-multiplier));
   --font-size-md: calc(1.0875em * var(--font-size-multiplier));
-  --font-size-lg: calc(1.175em * var(--font-size-multiplier));
+  --font-size-lg: calc(1.1975em * var(--font-size-multiplier));
   --font-size-xl: calc(1.275em * var(--font-size-multiplier));
   --font-size-2xl: calc(1.375em * var(--font-size-multiplier));
   --font-size-3xl: calc(1.475em * var(--font-size-multiplier));
@@ -252,32 +272,6 @@ body.is-site-loading {
   background-color: rgb(8 8 8 / 0.62);
   background-image: linear-gradient(115deg, rgb(38 38 38 / 0.54), transparent);
   box-shadow: 0 0.5rem 1.75rem rgb(0 0 0 / 0.2);
-}
-
-@keyframes slide-up-in {
-  from {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateY(100%);
-  }
-
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
-}
-
-@keyframes blur-in {
-  from {
-    opacity: 0;
-    filter: blur(8px);
-  }
-
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
 }
 
 @plugin "daisyui/theme" {

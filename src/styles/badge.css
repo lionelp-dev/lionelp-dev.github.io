@@ -3,7 +3,7 @@
     --control-font-size: var(--font-size-md);
     --control-padding-block: 0.75em;
     --control-padding-inline: 2.375em;
-    height: auto;
+    height: fit-content;
     min-height: 0;
     border: 0;
     padding: var(--control-padding-block) var(--control-padding-inline);

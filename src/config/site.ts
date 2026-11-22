@@ -1,5 +1,6 @@
 export const siteConfig = {
   contactEmail: "lionel.piquionne@gmail.com",
+  contactPhone: "+33 6 28 54 16 97",
   githubUrl: "https://github.com/lionelp-dev",
   linkedinUrl: "https://www.linkedin.com/in/lionelp-dev/",
 } as const;
